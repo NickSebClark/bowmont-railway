@@ -113,6 +113,11 @@ void flashLights(int wait)
   delay(wait);
 }
 
+void changeLights()
+{
+  Serial1.println("l");
+}
+
 void circleLights()
 {
 
@@ -283,7 +288,8 @@ void readButtons()
         }
         else if (reading)
         { // this is trigged when the LIGHTS button is pressed.
-          circleLights();
+          changeLights();
+          //circleLights();
           requestSync();
         }
       }

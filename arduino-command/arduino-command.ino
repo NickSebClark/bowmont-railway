@@ -7,7 +7,7 @@
 
 #define NBR_POINTS 15
 
-#define Control_switch 44
+#define Control_switch 22
 
 
 // min = 200
@@ -36,7 +36,7 @@
 #define servo_2_pos0 340
 #define servo_3_pos0 350
 #define servo_4_pos0 200
-#define servo_5_pos0 275
+#define servo_5_pos0 310
 #define servo_6_pos0 350
 #define servo_7_pos0 362
 #define servo_8_pos0 279
@@ -47,12 +47,12 @@
 #define servo_13_pos0 275
 #define servo_14_pos0 290
 
-#define servo_0_pos1 276
+#define servo_0_pos1 260
 #define servo_1_pos1 376
 #define servo_2_pos1 278
 #define servo_3_pos1 200
 #define servo_4_pos1 275
-#define servo_5_pos1 358
+#define servo_5_pos1 400
 #define servo_6_pos1 285
 #define servo_7_pos1 299
 #define servo_8_pos1 324
@@ -76,6 +76,7 @@ int point_pair[NBR_POINTS] = {0, 0, 0, 1, -1, 0, 0, 0, 1, -1, 0, 0, 0, 0, 0}; //
 int pointPos[NBR_POINTS];
 
 boolean stringRecieved = false;
+bool lightsHigh = false;
 
 String syncString;
 
@@ -109,6 +110,9 @@ void setup()
 {
   Serial.begin(9600); // init comm
   Serial1.begin(9600);
+
+  digitalWrite(Control_switch, LOW);
+  pinMode(Control_switch, OUTPUT);
 
   pwm.begin();
   pwm.setPWMFreq(50);
@@ -242,7 +246,7 @@ void serialEvent()
 
 void sendHeartBeat()
 {
-  Serial.print("<ID: 18/01/25 v2.3>\n");
+  Serial.print("<ID: 01/03/26 v2.4>\n");
 }
 
 void setPoint(int point, bool sync)
@@ -301,6 +305,8 @@ void setSignal(int sig)
 
 void toggleLights()
 {
-  Serial.println("<Lights Toggled>");
+  lightsHigh = !lightsHigh;
+  digitalWrite(Control_switch, lightsHigh ? HIGH : LOW);
+  Serial.println(lightsHigh ? "<Lights: HIGH>" : "<Lights: LOW>");
   syncData();
 }
